@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Byte Array Generator | Polaris Smart Metering</title>
+    <meta name="description" content="Generate byte arrays for effective gas price configurations for smart metering systems.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Animated background particles -->
+    <div class="bg-particles" id="bgParticles"></div>
+
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="logo">
+                <div class="logo-icon">
+                    <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+                        <rect x="2" y="2" width="10" height="10" rx="2" fill="currentColor" opacity="0.9"/>
+                        <rect x="16" y="2" width="10" height="10" rx="2" fill="currentColor" opacity="0.6"/>
+                        <rect x="2" y="16" width="10" height="10" rx="2" fill="currentColor" opacity="0.6"/>
+                        <rect x="16" y="16" width="10" height="10" rx="2" fill="currentColor" opacity="0.3"/>
+                    </svg>
+                </div>
+                <div>
+                    <h1>Byte Array Generator</h1>
+                    <p class="subtitle">Polaris Smart Metering</p>
+                </div>
+            </div>
+        </header>
+
+        <main>
+            <section>
+                <div class="panel-header">
+                    <h2>Effective Gas Price</h2>
+                    <p>Generate the 11-byte payload for setting the effective gas price on a target date.</p>
+                </div>
+
+                <form id="gasPriceForm" class="form-grid">
+                    <div class="form-group">
+                        <label for="gpDate">Target Date</label>
+                        <div class="input-wrapper">
+                            <input type="date" id="gpDate" required>
+                            <svg class="input-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="gpPrice">Price (in ₹)</label>
+                        <div class="input-wrapper">
+                            <input type="number" id="gpPrice" min="0" max="655.35" step="0.01" placeholder="e.g. 50.01" required>
+                            <span class="input-icon" style="font-size:1rem;font-weight:700;color:var(--text-muted);">₹</span>
+                        </div>
+                    </div>
+
+
+                    <button type="submit" class="btn-generate" id="btnGenerateGP">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                        Generate Byte Array
+                    </button>
+                </form>
+
+                <!-- Gas Price Result -->
+                <div class="result-area hidden" id="gpResult">
+                    <div class="result-header">
+                        <h3>Generated Payload <span class="byte-count" id="gpByteCount"></span></h3>
+                        <button class="btn-copy" id="btnCopyGP" title="Copy to clipboard">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                            <span>Copy</span>
+                        </button>
+                    </div>
+                    <div class="output-field-wrapper">
+                        <textarea class="output-field" id="gpOutput" readonly rows="2" placeholder="Byte array will appear here..."></textarea>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- History Section -->
+        <section class="history-section" id="historySection">
+            <div class="history-header">
+                <h3>
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+                    Recent Generations
+                </h3>
+                <button class="btn-clear-history" id="btnClearHistory" title="Clear history">Clear All</button>
+            </div>
+            <div class="history-list" id="historyList">
+                <p class="history-empty">No generations yet. Create your first byte array above!</p>
+            </div>
+        </section>
+
+        <footer class="app-footer">
+            <p>Polaris Smart Metering &mdash; Byte Array Generator Tool</p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
